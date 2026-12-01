@@ -175,7 +175,7 @@ export function TarihAlani({ etiket, deger, degisti, bosOlabilir = false }: { et
             display="compact"
             locale="tr-TR"
             accentColor={renk.kort} themeVariant="light"
-            onChange={(_, d) => d && degisti(tarihMetni(d))}
+            onValueChange={(_, d) => degisti(tarihMetni(d))}
           />
         ) : (
           <MetinDugme yazi="Tarih seç" onPress={() => degisti(tarihMetni(new Date()))} />
@@ -194,7 +194,7 @@ export function SaatAlani({ etiket, deger, degisti }: { etiket: string; deger: s
     <View style={[s.alan, { flex: 1 }]}>
       <Text style={s.alanEtiket}>{etiket}</Text>
       <View style={s.tarihSatir}>
-        <DateTimePicker value={d} mode="time" display="compact" locale="tr-TR" minuteInterval={5} accentColor={renk.kort} themeVariant="light" onChange={(_, y) => y && degisti(saatMetni(y))} />
+        <DateTimePicker value={d} mode="time" display="compact" locale="tr-TR" minuteInterval={5} accentColor={renk.kort} themeVariant="light" onValueChange={(_, y) => degisti(saatMetni(y))} />
       </View>
     </View>
   );
