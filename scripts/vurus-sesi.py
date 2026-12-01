@@ -1,12 +1,17 @@
-# Bildirim sesi: tenis ralli sesi, kodla sentezlenir, telif gerektirmez.
-# Kullanım: python scripts/vurus-sesi.py assets/sounds/vurus.wav
-# Telefon hoparlörünün iyi verdiği 600 Hz - 4 kHz aralığına yoğunlaşır: dört vuruş, aralarda sekme.
+# Bildirim sesleri: tenis vuruşları kodla sentezlenir, telif gerektirmez.
+# Kullanım:
+#   python scripts/vurus-sesi.py assets/sounds/vurus.wav ralli       dört vuruş, aralarda sekme
+#   python scripts/vurus-sesi.py assets/sounds/ralli-kisa.wav kisa   iki vuruş, arada sekme
+#   python scripts/vurus-sesi.py assets/sounds/vurus-tek.wav tek     tek vuruş
+# Telefon hoparlörünün iyi verdiği 600 Hz - 4 kHz aralığına yoğunlaşır.
 import sys, wave
 import numpy as np
 
+TUR = sys.argv[2] if len(sys.argv) > 2 else 'ralli'
+SURE = {'ralli': 2.6, 'kisa': 1.3, 'tek': 0.6}[TUR]
 SR = 44100
 rng = np.random.default_rng(11)
-N = int(SR * 2.6)
+N = int(SR * SURE)
 t = np.arange(N) / SR
 
 def sonumlu(f, tau, genlik, bas, kayma=0.0):
@@ -37,7 +42,12 @@ def vurus(bas, ton=1.0, guc=1.0):
 def sekme(bas):
     return 0.5 * (tik(0.004, 0.25, bas) + sonumlu(900, 0.02, 0.8, bas, kayma=4000) + sonumlu(1500, 0.012, 0.3, bas))
 
-y = sum(vurus(0.7 * i, ton=(1.0 if i % 2 == 0 else 0.92)) + sekme(0.7 * i + 0.34) for i in range(3)) + vurus(2.1, ton=1.0)
+if TUR == 'ralli':
+    y = sum(vurus(0.7 * i, ton=(1.0 if i % 2 == 0 else 0.92)) + sekme(0.7 * i + 0.34) for i in range(3)) + vurus(2.1, ton=1.0)
+elif TUR == 'kisa':
+    y = vurus(0.0) + sekme(0.34) + vurus(0.7, ton=0.92)
+else:
+    y = vurus(0.0)
 y = np.tanh(2.2 * y / np.max(np.abs(y)))  # yumuşak sıkıştırma: algılanan ses yükselir
 son = int(SR * 0.06)
 y[-son:] *= np.linspace(1, 0, son)

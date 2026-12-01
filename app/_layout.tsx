@@ -13,8 +13,11 @@ import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 import { Suspense, useEffect } from 'react';
 import { Text, View } from 'react-native';
+import { arkaplanGoreviniKaydet } from '@/arkaplan';
 import { bildirimIzniIste, bildirimPlanlayicisiniBaslat } from '@/bildirim';
 import { veritabaniniHazirla } from '@/db/sema';
+import { guncellemeDenetiminiBaslat } from '@/guncelleme';
+import { KilitPerdesi } from '@/kilit';
 import { Yukleniyor } from '@/ui/bilesenler';
 import { renk, yazi } from '@/ui/tema';
 import { otomatikYedegiBaslat } from '@/yedek/yedek';
@@ -27,9 +30,12 @@ function Arkaplan() {
     void bildirimIzniIste().catch(() => false);
     const b = bildirimPlanlayicisiniBaslat(db);
     const y = otomatikYedegiBaslat(db);
+    const g = guncellemeDenetiminiBaslat();
+    void arkaplanGoreviniKaydet();
     return () => {
       b();
       y();
+      g();
     };
   }, [db]);
   return null;
@@ -66,6 +72,7 @@ export default function KokYerlesim() {
           <Stack.Screen name="yoklama" options={{ headerShown: false }} />
           <Stack.Screen name="karne/[id]" options={{ title: 'Gelişim karnesi', presentation: 'modal' }} />
         </Stack>
+        <KilitPerdesi />
       </SQLiteProvider>
     </Suspense>
   );
