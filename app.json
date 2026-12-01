@@ -4,10 +4,12 @@
     "slug": "courtside",
     "version": "1.0.0",
     "scheme": "courtside",
-    "platforms": ["ios"],
+    "platforms": [
+      "ios"
+    ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -19,9 +21,9 @@
       },
       "infoPlist": {
         "CFBundleDevelopmentRegion": "tr",
-        "CFBundleLocalizations": ["tr"],
-        "NSCameraUsageDescription": "Sporcu ve profil fotoğrafı çekmek için kamerayı kullanır.",
-        "NSPhotoLibraryUsageDescription": "Sporcu ve profil fotoğrafı seçmek için fotoğraflarına erişir."
+        "CFBundleLocalizations": [
+          "tr"
+        ]
       }
     },
     "plugins": [
@@ -43,21 +45,70 @@
         "expo-notifications",
         {
           "color": "#2E5E8E",
-          "sounds": ["./assets/sounds/vurus.wav"]
+          "sounds": [
+            "./assets/sounds/vurus.wav",
+            "./assets/sounds/ralli-kisa.wav",
+            "./assets/sounds/vurus-tek.wav"
+          ]
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Sporcu ve profil fotoğrafı seçmek için fotoğraflarına erişir.",
-          "cameraPermission": "Sporcu ve profil fotoğrafı çekmek için kamerayı kullanır.",
-          "microphonePermission": false
+          "photosPermission": "Sporcu ve profil fotoğrafı ya da vuruş videosu seçmek için fotoğraflarına erişir.",
+          "cameraPermission": "Sporcu fotoğrafı ve vuruş videosu çekmek için kamerayı kullanır.",
+          "microphonePermission": "Vuruş videosunu ve sesli notları kaydetmek için mikrofonu kullanır."
         }
       ],
-      "expo-status-bar"
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Sporcu ve profil fotoğrafı ya da vuruş videosu seçmek için fotoğraflarına erişir.",
+          "savePhotosPermission": "Gelişim karnesini ve vuruş videolarını Fotoğraflar'a kaydetmek için kullanır."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Vuruş videosunu ve sesli notları kaydetmek için mikrofonu kullanır."
+        }
+      ],
+      "expo-video",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Dersleri iPhone Takvimi'ne eklemek için takvime erişir.",
+          "remindersPermission": "Ders ve ödeme hatırlatmalarını Anımsatıcılar'a eklemek için kullanır."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Veli ve sporcu telefonunu rehberden seçmek için kişilerine erişir."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Uygulamayı Face ID ile kilitlemek için kullanır."
+        }
+      ],
+      "expo-background-task",
+      "expo-localization",
+      "expo-status-bar",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": false
+    },
+    "extra": {
+      "eas": {
+        "projectId": "406ad7c6-3168-47a2-a8ae-549f7c26e1cf"
+      }
+    },
+    "owner": "mrcdprm",
+    "updates": {
+      "url": "https://u.expo.dev/406ad7c6-3168-47a2-a8ae-549f7c26e1cf"
     }
   }
 }

@@ -121,7 +121,7 @@ export function Alan({ etiket, hata, ...p }: TextInputProps & { etiket: string; 
   return (
     <View style={s.alan}>
       <Text style={s.alanEtiket}>{etiket}</Text>
-      <TextInput placeholderTextColor="#9AA2AA" {...p} style={[s.girdi, p.multiline && { minHeight: 96, textAlignVertical: 'top', paddingTop: 12 }, hata ? { borderColor: renk.gelmedi } : null]} />
+      <TextInput placeholderTextColor="#9AA2AA" keyboardAppearance="light" {...p} style={[s.girdi, p.multiline && { minHeight: 96, textAlignVertical: 'top', paddingTop: 12 }, hata ? { borderColor: renk.gelmedi } : null]} />
       {hata ? <Text style={s.hata}>{hata}</Text> : null}
     </View>
   );
@@ -174,7 +174,7 @@ export function TarihAlani({ etiket, deger, degisti, bosOlabilir = false }: { et
             mode="date"
             display="compact"
             locale="tr-TR"
-            accentColor={renk.kort}
+            accentColor={renk.kort} themeVariant="light"
             onChange={(_, d) => d && degisti(tarihMetni(d))}
           />
         ) : (
@@ -194,7 +194,7 @@ export function SaatAlani({ etiket, deger, degisti }: { etiket: string; deger: s
     <View style={[s.alan, { flex: 1 }]}>
       <Text style={s.alanEtiket}>{etiket}</Text>
       <View style={s.tarihSatir}>
-        <DateTimePicker value={d} mode="time" display="compact" locale="tr-TR" minuteInterval={5} accentColor={renk.kort} onChange={(_, y) => y && degisti(saatMetni(y))} />
+        <DateTimePicker value={d} mode="time" display="compact" locale="tr-TR" minuteInterval={5} accentColor={renk.kort} themeVariant="light" onChange={(_, y) => y && degisti(saatMetni(y))} />
       </View>
     </View>
   );

@@ -40,7 +40,7 @@ export default function Sporcular() {
       />
       {veri.length > 0 ? (
         <View style={{ paddingHorizontal: 16 }}>
-          <TextInput
+          <TextInput keyboardAppearance="light"
             value={arama}
             onChangeText={setArama}
             placeholder="Sporcu ya da veli ara"

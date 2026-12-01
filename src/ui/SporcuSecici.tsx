@@ -23,7 +23,7 @@ export function SporcuSecici({ sporcular, secili, degisti, tekli = false }: { sp
 
   return (
     <View>
-      {aktif.length > 6 ? <TextInput value={arama} onChangeText={setArama} placeholder="Sporcu ara" placeholderTextColor="#9AA2AA" style={[ortak.girdi, { marginBottom: 8 }]} autoCorrect={false} /> : null}
+      {aktif.length > 6 ? <TextInput keyboardAppearance="light" value={arama} onChangeText={setArama} placeholder="Sporcu ara" placeholderTextColor="#9AA2AA" style={[ortak.girdi, { marginBottom: 8 }]} autoCorrect={false} /> : null}
       {gruplar.length > 0 ? (
         <View style={st.gruplar}>
           {gruplar.map((g) => (

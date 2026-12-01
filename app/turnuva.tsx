@@ -72,7 +72,7 @@ export default function TurnuvaDuzenle() {
             <View key={x.id} style={st.satir}>
               <Avatar ad={basHarfler(x)} foto={x.photo} top={x.ball} boyut={38} />
               <Text style={st.ad} numberOfLines={1}>{adSoyad(x)}</Text>
-              <TextInput
+              <TextInput keyboardAppearance="light"
                 value={sonuclar[x.id] ?? ''}
                 onChangeText={(v) => setSonuclar({ ...sonuclar, [x.id]: v })}
                 placeholder="Örneğin Çeyrek final"

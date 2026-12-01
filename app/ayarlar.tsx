@@ -1,3 +1,4 @@
+import { createAudioPlayer } from 'expo-audio';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { router, Stack } from 'expo-router';
@@ -7,9 +8,10 @@ import { Alert, Linking, Text, View } from 'react-native';
 import { YedekHatasi } from '@/domain/yedek-semasi';
 import { degisti, useVeri } from '@/db/olay';
 import { ornekVeriYukle, tumVeriyiSil } from '@/db/ornek-veri';
-import { AYAR, ayar, ayarKaydet, bildirimAyarlari } from '@/db/veri';
+import { AYAR, ayar, ayarKaydet, BILDIRIM_SESLERI, bildirimAyarlari, bildirimSesi } from '@/db/veri';
+import { kilitDestekleniyor, kimlikDogrula } from '@/kilit';
 import { bildirimIzniIste, bildirimleriKur } from '@/bildirim';
-import { Alan, Bolum, Dugme, Ekran, Etiket, MetinDugme, SaatAlani, Satir, Secenekler, Yukleniyor } from '@/ui/bilesenler';
+import { Alan, Anahtar, Bolum, Dugme, Ekran, Etiket, MetinDugme, SaatAlani, Satir, Secenekler, Yukleniyor } from '@/ui/bilesenler';
 import { renk, yazi } from '@/ui/tema';
 import { supabase } from '@/yedek/supabase';
 import { cikisYap, geriYukle, girisYap, oturum, simdiYedekle, yedekleriListele } from '@/yedek/yedek';
@@ -18,6 +20,21 @@ function zamanMetni(iso: string | null): string {
   if (!iso) return 'Henüz yedek alınmadı';
   const d = new Date(iso);
   return `Son yedek ${d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })} ${d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`;
+}
+
+const SES_DOSYALARI: Record<string, number> = {
+  'vurus.wav': require('../assets/sounds/vurus.wav'),
+  'ralli-kisa.wav': require('../assets/sounds/ralli-kisa.wav'),
+  'vurus-tek.wav': require('../assets/sounds/vurus-tek.wav'),
+};
+
+/** Seçilen bildirim sesini bir kez çalar; iPhone sesi seçiliyse önizleme yoktur. */
+function sesiDinle(dosya: string): void {
+  const kaynak = SES_DOSYALARI[dosya];
+  if (!kaynak) return;
+  const oynatici = createAudioPlayer(kaynak);
+  oynatici.play();
+  setTimeout(() => oynatici.remove(), 4000);
 }
 
 function hataMesaji(e: unknown): string {
@@ -33,6 +50,8 @@ export default function Ayarlar() {
     sonYedek: await ayar(d, AYAR.sonYedek),
     yedekHatasi: await ayar(d, AYAR.sonYedekHatasi),
     o: await oturum().catch(() => null),
+    ses: await bildirimSesi(d),
+    kilit: (await ayar(d, AYAR.kilit)) === '1',
   }));
   const [eposta, setEposta] = useState('');
   const [sifre, setSifre] = useState('');
@@ -107,6 +126,35 @@ export default function Ayarlar() {
           deger={veri.bildirim.dersOncesiDakika}
           degisti={(d) => void bildirimDegisti(AYAR.dersOncesi, String(d ?? 0))}
         />
+        <Secenekler<string>
+          etiket="Bildirim sesi"
+          secenekler={BILDIRIM_SESLERI.map((x) => ({ deger: x.dosya, yazi: x.ad }))}
+          deger={veri.ses}
+          degisti={(d) => {
+            if (!d) return;
+            sesiDinle(d);
+            void bildirimDegisti(AYAR.bildirimSesi, d);
+          }}
+        />
+        <Text style={{ fontFamily: yazi.normal, fontSize: 13, color: renk.soluk, marginTop: 6 }}>Bir sese dokununca bir kez çalar.</Text>
+      </Bolum>
+
+      <Bolum baslik="Güvenlik">
+        <Anahtar
+          etiket="Face ID ile kilitle"
+          deger={veri.kilit}
+          degisti={(acik) => void islem('kilit', async () => {
+            if (acik) {
+              if (!(await kilitDestekleniyor())) {
+                Alert.alert('Face ID kullanılamıyor', 'Önce iPhone Ayarlar > Face ID ve Parola bölümünden Face ID ya da parola ayarla.');
+                return;
+              }
+              if (!(await kimlikDogrula())) return;
+            }
+            await ayarKaydet(db, AYAR.kilit, acik ? '1' : '0');
+          })}
+        />
+        <Text style={{ fontFamily: yazi.normal, fontSize: 13, color: renk.soluk, lineHeight: 18 }}>Açıkken uygulama açılışta ve bir dakikadan uzun arka planda kaldıktan sonra kilitlenir.</Text>
       </Bolum>
 
       <Bolum baslik="Performans">

@@ -435,7 +435,22 @@ export const AYAR = {
   dersOncesi: 'bildirim_ders_oncesi_dakika',
   sonYedek: 'son_yedek',
   sonYedekHatasi: 'son_yedek_hatasi',
+  kilit: 'face_id_kilidi',
+  bildirimSesi: 'bildirim_sesi',
 } as const;
+
+/** Uygulamaya gömülü bildirim sesleri; yeni ses eklemek yeni derleme ister. */
+export const BILDIRIM_SESLERI = [
+  { dosya: 'vurus.wav', ad: 'Ralli' },
+  { dosya: 'ralli-kisa.wav', ad: 'Kısa ralli' },
+  { dosya: 'vurus-tek.wav', ad: 'Tek vuruş' },
+  { dosya: 'default', ad: 'iPhone sesi' },
+] as const;
+
+export async function bildirimSesi(db: SQLiteDatabase): Promise<string> {
+  const s = await ayar(db, AYAR.bildirimSesi);
+  return BILDIRIM_SESLERI.some((x) => x.dosya === s) ? s! : 'vurus.wav';
+}
 
 export async function bildirimAyarlari(db: SQLiteDatabase): Promise<{ sabahSaati: string; dersOncesiDakika: number }> {
   const [s, d] = await Promise.all([ayar(db, AYAR.sabahSaati), ayar(db, AYAR.dersOncesi)]);
