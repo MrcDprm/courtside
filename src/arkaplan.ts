@@ -3,6 +3,7 @@ import * as SQLite from 'expo-sqlite';
 import * as TaskManager from 'expo-task-manager';
 import { bildirimleriKur } from '@/bildirim';
 import { veritabaniniHazirla } from '@/db/sema';
+import { VERITABANI } from '@/surum';
 
 // iOS uygulamayı ara ara arka planda uyandırır; bu görev bildirim planını yeniden kurar.
 // Hoca uygulamayı iki haftadan uzun süre açmasa da sabah özetleri ve hatırlatmalar devam eder.
@@ -11,7 +12,7 @@ const GOREV = 'courtside-bildirim-plani';
 
 TaskManager.defineTask(GOREV, async () => {
   try {
-    const db = await SQLite.openDatabaseAsync('courtside.db');
+    const db = await SQLite.openDatabaseAsync(VERITABANI);
     await veritabaniniHazirla(db);
     await bildirimleriKur(db);
     return BackgroundTask.BackgroundTaskResult.Success;

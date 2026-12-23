@@ -57,6 +57,15 @@ eas build --profile preview --platform ios
 eas update --channel preview
 ```
 
+The `demo` profile builds a second app, Courtside Demo, from the same code. It opens with sample data, has a reset button in Settings and no cloud backup. It has its own bundle id and update channel:
+
+```bash
+eas build --profile demo --platform ios
+eas update --channel demo --environment development
+```
+
+To run the demo in Expo Go, start Metro with `EXPO_PUBLIC_DEMO=1`.
+
 ## What I Learned
 
 Coming with the first version.

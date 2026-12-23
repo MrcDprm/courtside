@@ -12,6 +12,17 @@
       "ios": {
         "simulator": false
       }
+    },
+    "demo": {
+      "distribution": "internal",
+      "channel": "demo",
+      "environment": "development",
+      "env": {
+        "APP_VARIANT": "demo"
+      },
+      "ios": {
+        "simulator": false
+      }
     }
   }
 }

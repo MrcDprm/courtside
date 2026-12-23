@@ -9,20 +9,27 @@ import { ArchivoNarrow_700Bold } from '@expo-google-fonts/archivo-narrow/700Bold
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
+import { SQLiteProvider, useSQLiteContext, type SQLiteDatabase } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 import { Suspense, useEffect } from 'react';
 import { Text, View } from 'react-native';
 import { arkaplanGoreviniKaydet } from '@/arkaplan';
 import { bildirimIzniIste, bildirimPlanlayicisiniBaslat } from '@/bildirim';
+import { demoyuHazirla } from '@/db/demo';
 import { veritabaniniHazirla } from '@/db/sema';
 import { guncellemeDenetiminiBaslat } from '@/guncelleme';
 import { KilitPerdesi } from '@/kilit';
+import { DEMO, VERITABANI } from '@/surum';
 import { Yukleniyor } from '@/ui/bilesenler';
 import { renk, yazi } from '@/ui/tema';
 import { otomatikYedegiBaslat } from '@/yedek/yedek';
 
 void SplashScreen.preventAutoHideAsync();
+
+async function hazirla(db: SQLiteDatabase): Promise<void> {
+  await veritabaniniHazirla(db);
+  if (DEMO) await demoyuHazirla(db);
+}
 
 function Arkaplan() {
   const db = useSQLiteContext();
@@ -55,7 +62,7 @@ export default function KokYerlesim() {
 
   return (
     <Suspense fallback={<Yukleniyor />}>
-      <SQLiteProvider databaseName="courtside.db" onInit={veritabaniniHazirla} useSuspense>
+      <SQLiteProvider databaseName={VERITABANI} onInit={hazirla} useSuspense>
         <StatusBar style="dark" />
         <Arkaplan />
         <Stack

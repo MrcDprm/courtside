@@ -3,6 +3,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { Alert } from 'react-native';
+import { UYGULAMA_ADI } from '@/surum';
 
 // Fotoğraflar uygulama belgeler klasöründe tutulur; veritabanına yalnızca dosya adı yazılır.
 // iOS uygulama klasörünün tam yolunu güncellemelerde değiştirebildiği için tam yol saklanmaz.
@@ -38,7 +39,7 @@ export function fotoSec(): Promise<string | null> {
       try {
         const izin = kamera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
         if (!izin.granted) {
-          Alert.alert('İzin gerekli', kamera ? 'Fotoğraf çekmek için Ayarlar > Courtside bölümünden kameraya izin ver.' : 'Fotoğraf seçmek için Ayarlar > Courtside bölümünden fotoğraflara izin ver.');
+          Alert.alert('İzin gerekli', kamera ? `Fotoğraf çekmek için Ayarlar > ${UYGULAMA_ADI} bölümünden kameraya izin ver.` : `Fotoğraf seçmek için Ayarlar > ${UYGULAMA_ADI} bölümünden fotoğraflara izin ver.`);
           coz(null);
           return;
         }
