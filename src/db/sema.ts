@@ -127,6 +127,12 @@ const GOCLER: string[] = [
 
 const VARSAYILAN_METRIKLER = ['Forehand', 'Backhand', 'Servis', 'Karşılama', 'Vole', 'Smaç', 'Ayak hareketi', 'Kondisyon', 'Taktik', 'Mental'];
 
+export async function varsayilanMetrikleriEkle(tx: SQLiteDatabase): Promise<void> {
+  for (const [i, ad] of VARSAYILAN_METRIKLER.entries()) {
+    await tx.runAsync('INSERT INTO metrics (id, name, sort, active) VALUES (?, ?, ?, 1)', Crypto.randomUUID(), ad, i);
+  }
+}
+
 export async function veritabaniniHazirla(db: SQLiteDatabase): Promise<void> {
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   const satir = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
@@ -137,9 +143,7 @@ export async function veritabaniniHazirla(db: SQLiteDatabase): Promise<void> {
     await db.withExclusiveTransactionAsync(async (tx) => {
       await tx.execAsync(goc);
       if (ilk) {
-        for (const [i, ad] of VARSAYILAN_METRIKLER.entries()) {
-          await tx.runAsync('INSERT INTO metrics (id, name, sort, active) VALUES (?, ?, ?, 1)', Crypto.randomUUID(), ad, i);
-        }
+        await varsayilanMetrikleriEkle(tx);
       }
       await tx.execAsync(`PRAGMA user_version = ${surum + 1}`);
     });

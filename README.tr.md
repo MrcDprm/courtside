@@ -57,6 +57,15 @@ eas build --profile preview --platform ios
 eas update --channel preview
 ```
 
+`demo` profili aynı koddan ikinci bir uygulama derler: Courtside Demo. Örnek veriyle açılır, Ayarlar'da sıfırlama düğmesi vardır, bulut yedeği yoktur. Kendi bundle id'si ve güncelleme kanalı vardır:
+
+```bash
+eas build --profile demo --platform ios
+eas update --channel demo --environment development
+```
+
+Demoyu Expo Go'da çalıştırmak için Metro `EXPO_PUBLIC_DEMO=1` ile başlatılır.
+
 ## Öğrendiklerim
 
 İlk sürümle eklenecek.

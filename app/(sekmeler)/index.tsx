@@ -12,6 +12,7 @@ import { useVeri } from '@/db/olay';
 import { aralikDersleri, AYAR, ayar, hoca, odemeler, sporcular } from '@/db/veri';
 import { yoklamayaGit, sporcuyaGit } from '@/gezinme';
 import { Bolum, Bos, Dugme, Ekran, Etiket, MetinDugme, Satir, Sayaclar, Yukleniyor } from '@/ui/bilesenler';
+import { DEMO } from '@/surum';
 import { KortBasligi } from '@/ui/cizimler';
 import { renk, yazi } from '@/ui/tema';
 import { oturum } from '@/yedek/yedek';
@@ -57,7 +58,7 @@ export default function Bugun() {
   const digerleri = bugunku.filter((d) => d.anahtar !== siradaki?.anahtar);
   const dogum = yaklasanDogumGunleri(aktif, bugun, 7);
   const geciken = gecikenler(od, bugun);
-  const yedekUyarisi = yedekDurumu(veri.girisVar, veri.sonYedek, veri.yedekHatasi);
+  const yedekUyarisi = DEMO ? null : yedekDurumu(veri.girisVar, veri.sonYedek, veri.yedekHatasi);
 
   const baslik = gecerli.length === 0 ? 'Bugün ders yok' : `Bugün ${gecerli.length} ders`;
   const alt = gecerli.length === 0 ? undefined : siradaki ? `${biten > 0 ? `${biten} ders bitti, ` : ''}sıradaki ${siradaki.start}` : 'Günün dersleri bitti';

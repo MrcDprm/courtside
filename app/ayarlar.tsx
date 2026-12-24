@@ -7,10 +7,12 @@ import { useState } from 'react';
 import { Alert, Linking, Text, View } from 'react-native';
 import { YedekHatasi } from '@/domain/yedek-semasi';
 import { degisti, useVeri } from '@/db/olay';
+import { demoyuSifirla } from '@/db/demo';
 import { ornekVeriYukle, tumVeriyiSil } from '@/db/ornek-veri';
 import { AYAR, ayar, ayarKaydet, BILDIRIM_SESLERI, bildirimAyarlari, bildirimSesi } from '@/db/veri';
 import { kilitDestekleniyor, kimlikDogrula } from '@/kilit';
 import { bildirimIzniIste, bildirimleriKur } from '@/bildirim';
+import { DEMO, UYGULAMA_ADI } from '@/surum';
 import { Alan, Anahtar, Bolum, Dugme, Ekran, Etiket, MetinDugme, SaatAlani, Satir, Secenekler, Yukleniyor } from '@/ui/bilesenler';
 import { renk, yazi } from '@/ui/tema';
 import { supabase } from '@/yedek/supabase';
@@ -67,7 +69,7 @@ export default function Ayarlar() {
   const izinIste = async () => {
     const verildi = await bildirimIzniIste();
     if (!verildi) {
-      Alert.alert('Bildirimler kapalı', 'Ayarlar > Courtside > Bildirimler bölümünden açabilirsin.', [
+      Alert.alert('Bildirimler kapalı', `Ayarlar > ${UYGULAMA_ADI} > Bildirimler bölümünden açabilirsin.`, [
         { text: 'Vazgeç', style: 'cancel' },
         { text: 'Ayarları aç', onPress: () => void Linking.openSettings() },
       ]);
@@ -162,7 +164,11 @@ export default function Ayarlar() {
       </Bolum>
 
       <Bolum baslik="Yedek">
-        {!supabase ? (
+        {DEMO ? (
+          <Text style={{ fontFamily: yazi.normal, fontSize: 15, color: renk.soluk, lineHeight: 21 }}>
+            Demoda yedek kapalıdır, girdiğin kayıtlar yalnızca bu telefonda durur. Asıl uygulamada veriler her değişiklikten sonra kendiliğinden buluta yedeklenir.
+          </Text>
+        ) : !supabase ? (
           <Text style={{ fontFamily: yazi.normal, fontSize: 15, color: renk.soluk, lineHeight: 21 }}>Bu kurulumda yedek ayarlanmamış.</Text>
         ) : !veri.o ? (
           <>
@@ -207,7 +213,25 @@ export default function Ayarlar() {
         )}
       </Bolum>
 
-      {__DEV__ ? (
+      {DEMO ? (
+        <Bolum baslik="Demo">
+          <Text style={{ fontFamily: yazi.normal, fontSize: 15, color: renk.soluk, lineHeight: 21 }}>
+            Uygulama örnek sporcular, dersler ve ödemelerle geldi. Hepsini değiştirebilir, kendi kayıtlarını ekleyebilirsin.
+          </Text>
+          <Dugme
+            yazi="Demoyu sıfırla"
+            tur="tehlike"
+            mesgul={mesgul === 'demo'}
+            stil={{ marginTop: 12 }}
+            onPress={() => Alert.alert('Demo sıfırlansın mı?', 'Eklediğin kayıtlar, fotoğraflar ve değiştirdiğin ayarlar silinir, örnek veri ilk haline döner.', [
+              { text: 'Vazgeç', style: 'cancel' },
+              { text: 'Sıfırla', style: 'destructive', onPress: () => void islem('demo', async () => { await demoyuSifirla(db); router.dismissAll(); }) },
+            ])}
+          />
+        </Bolum>
+      ) : null}
+
+      {__DEV__ && !DEMO ? (
         <Bolum baslik="Geliştirici">
           <Text style={{ fontFamily: yazi.normal, fontSize: 14, color: renk.soluk, lineHeight: 20 }}>Bu bölüm yalnızca geliştirme sürümünde görünür, hocanın telefonundaki uygulamada yoktur.</Text>
           <Dugme
@@ -234,7 +258,7 @@ export default function Ayarlar() {
       ) : null}
 
       <Text style={{ fontFamily: yazi.normal, fontSize: 13, color: renk.soluk, textAlign: 'center', marginTop: 36 }}>
-        {`Courtside ${surum}\n© ${new Date().getFullYear()} Miraç Deprem`}
+        {`${UYGULAMA_ADI} ${surum}\n© ${new Date().getFullYear()} Miraç Deprem`}
       </Text>
     </Ekran>
   );

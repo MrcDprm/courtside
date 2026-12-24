@@ -1,6 +1,7 @@
 import 'react-native-url-polyfill/auto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import * as SecureStore from 'expo-secure-store';
+import { DEMO } from '@/surum';
 
 // Oturum bilgisi iOS Keychain'de tutulur. SecureStore tek değerde 2048 baytı aşınca uyarı verdiği
 // için uzun oturum metni parçalara bölünerek yazılır.
@@ -36,8 +37,9 @@ const keychainDeposu = {
 const adres = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const anahtar = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
+// Demoda istemci hiç kurulmaz: ortam değişkenleri yanlışlıkla dolu gelse bile hocanın yedeğine bağlanamaz.
 export const supabase: SupabaseClient | null =
-  adres && anahtar
+  !DEMO && adres && anahtar
     ? createClient(adres, anahtar, {
         auth: { storage: keychainDeposu, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },
       })
